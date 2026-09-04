@@ -1,0 +1,9 @@
+{
+  "entityName": "Product",
+  "fields": [
+    { "name": "title", "type": "string", "required": true, "ui": "input" },
+    { "name": "description", "type": "string", "ui": "textarea" },
+    { "name": "price", "type": "number", "ui": "number-input" },
+    { "name": "status", "type": "enum", "options": ["draft", "published"], "ui": "select" }
+  ]
+}
