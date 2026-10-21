@@ -1,5 +1,6 @@
 import {
   Banknote,
+  Building2,
   Calendar,
   ChartBar,
   CheckSquare,
@@ -10,6 +11,7 @@ import {
   GraduationCap,
   HeartPulse,
   Kanban,
+  Layers,
   LayoutDashboard,
   ListTodo,
   Lock,
@@ -18,12 +20,11 @@ import {
   MessageSquare,
   ReceiptText,
   Server,
+  Settings,
   ShoppingBag,
   SquareArrowUpRight,
   UserRound,
   Users,
-  Building2,
-  Settings,
 } from "lucide-react";
 
 export type NavBadge = "new" | "soon";
@@ -97,6 +98,12 @@ export const sidebarItems: NavGroup[] = [
         title: "Users",
         url: "/dashboard/users",
         icon: Users,
+      },
+      {
+        id: "queues",
+        title: "Queues",
+        url: "/dashboard/queues",
+        icon: Layers,
       },
       {
         id: "settings",

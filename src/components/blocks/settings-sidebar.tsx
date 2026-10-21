@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
+
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const sidebarNavItems = [
   {
@@ -26,6 +27,10 @@ const sidebarNavItems = [
     title: "Login Screen",
     href: "/dashboard/settings/login",
   },
+  {
+    title: "Queue Management",
+    href: "/dashboard/settings/queues",
+  },
 ];
 
 export function SettingsSidebar() {
@@ -39,10 +44,8 @@ export function SettingsSidebar() {
           href={item.href}
           className={cn(
             buttonVariants({ variant: "ghost" }),
-            pathname === item.href
-              ? "bg-muted hover:bg-muted"
-              : "hover:bg-transparent hover:underline",
-            "justify-start"
+            pathname === item.href ? "bg-muted hover:bg-muted" : "hover:bg-transparent hover:underline",
+            "justify-start",
           )}
         >
           {item.title}
