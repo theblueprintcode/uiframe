@@ -7,7 +7,9 @@ import type { SimpleIcon as SimpleIconType } from "simple-icons";
 import { cn } from "@/lib/utils";
 
 type SimpleIconProps = {
-  icon: SimpleIconType;
+  // Accepts simple-icons entries and local brand marks alike; both expose
+  // the { title, path } pair this component renders.
+  icon: Pick<SimpleIconType, "title" | "path">;
   className?: string;
 } & React.SVGProps<SVGSVGElement>;
 

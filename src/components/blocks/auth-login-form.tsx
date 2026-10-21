@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -30,6 +30,21 @@ const formSchema = z.object({
 export function LoginForm() {
   const router = useRouter();
   const login = useAuthStore((state) => state.login);
+
+  // A failed SSO round-trip redirects back here with the engine's reason.
+  // Read on the client rather than via useSearchParams(), which would opt this
+  // statically prerendered page into dynamic rendering.
+  const reportedErrorRef = useRef(false);
+  useEffect(() => {
+    if (reportedErrorRef.current) return;
+    const ssoError = new URLSearchParams(window.location.search).get("error");
+    if (ssoError) {
+      reportedErrorRef.current = true;
+      toast.error(ssoError);
+      // Clear it so a refresh doesn't replay the same toast.
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }, []);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
