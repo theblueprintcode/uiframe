@@ -29,14 +29,14 @@ interface SettingsState {
   setAppName: (name: string) => void;
   setAppLogo: (logoBase64: string | null) => void;
   setSupportEmail: (email: string) => void;
-  
+
   setTheme: (theme: "light" | "dark" | "system") => void;
   setPrimaryColor: (color: string) => void;
   setSecondaryColor: (color: string) => void;
   setAccentColor: (color: string) => void;
   setColors: (colors: { primary: string; secondary: string; accent: string }) => void;
   setBorderRadius: (radius: number) => void;
-  
+
   setLoginImageMode: (mode: LoginImageMode) => void;
   setGlitchSpeed: (speed: number) => void;
   setLoopPauseDuration: (duration: number) => void;
@@ -77,7 +77,8 @@ export const useSettingsStore = create<SettingsState>()(
       setPrimaryColor: (primaryColor) => set({ primaryColor }),
       setSecondaryColor: (secondaryColor) => set({ secondaryColor }),
       setAccentColor: (accentColor) => set({ accentColor }),
-      setColors: (colors) => set({ primaryColor: colors.primary, secondaryColor: colors.secondary, accentColor: colors.accent }),
+      setColors: (colors) =>
+        set({ primaryColor: colors.primary, secondaryColor: colors.secondary, accentColor: colors.accent }),
       setBorderRadius: (borderRadius) => set({ borderRadius }),
 
       setLoginImageMode: (loginImageMode) => set({ loginImageMode }),
@@ -91,6 +92,6 @@ export const useSettingsStore = create<SettingsState>()(
     {
       name: "theblueprintcode-settings",
       storage: createJSONStorage(() => localStorage),
-    }
-  )
+    },
+  ),
 );

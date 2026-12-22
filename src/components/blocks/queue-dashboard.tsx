@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAiPageContext } from "@/lib/ai/context";
 import {
   clearLaneHistory,
   getJobs,
@@ -44,6 +45,14 @@ export function QueueDashboard() {
   const [jobs, setJobs] = useState<JobSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useAiPageContext({
+    page: "queues",
+    title: "Queue Dashboard",
+    entity: { type: "lane", id: selectedLane, name: selectedLane },
+    filters: { jobState: state, totalLanes: lanes.length },
+    selection: jobs.slice(0, 1).map((j) => ({ id: j.id, label: j.name })),
+  });
 
   const refresh = useCallback(async () => {
     try {

@@ -21,11 +21,7 @@ import { dataTableFeatures } from "@/lib/data-table-features";
 
 import { recentOrdersColumns } from "./ecommerce-orders-columns";
 import recentOrdersData from "./ecommerce-orders-data.json";
-import {
-  formatOrderCount,
-  formatSelectedOrderCount,
-  preventPaginationNavigation,
-} from "./ecommerce-orders-formatters";
+import { formatOrderCount, formatSelectedOrderCount, preventPaginationNavigation } from "./ecommerce-orders-formatters";
 import { type OrderFilter, type OrderRow, orderFilters } from "./ecommerce-orders-schema";
 
 const recentOrders = recentOrdersData as OrderRow[];

@@ -32,18 +32,18 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       isSynced: s.isSynced,
     })),
   );
-  
+
   const authUser = useAuthStore((s) => s.user);
 
   const variant = isSynced ? sidebarVariant : props.variant;
   const collapsible = isSynced ? sidebarCollapsible : props.collapsible;
-  
-  const displayUser = authUser 
+
+  const displayUser = authUser
     ? {
         name: authUser.fullName,
         email: authUser.email,
         avatar: authUser.imageUrl || "",
-      } 
+      }
     : {
         name: "Loading...",
         email: "",

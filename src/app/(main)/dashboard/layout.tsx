@@ -9,7 +9,9 @@ import { users } from "@/data/users";
 import { cn } from "@/lib/utils";
 import { getPreference } from "@/server/server-actions";
 
+import { DashboardAiShell } from "./_components/ai-docked-panel/dashboard-ai-shell";
 import { AccountSwitcher } from "./_components/header/account-switcher";
+import { AiAssistantTrigger } from "./_components/header/ai-assistant-trigger";
 import { GitHubRepositoriesMenu } from "./_components/header/github-repositories-menu";
 import { LayoutControls } from "./_components/header/layout-controls";
 import { SearchDialog } from "./_components/header/search-dialog";
@@ -60,6 +62,7 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
               <SearchDialog />
             </div>
             <div className="flex items-center gap-2">
+              <AiAssistantTrigger />
               <LayoutControls />
               <ThemeSwitcher />
               <GitHubRepositoriesMenu />
@@ -67,10 +70,7 @@ export default async function Layout({ children }: Readonly<{ children: ReactNod
             </div>
           </div>
         </header>
-        {/* Pages can set data-content-padding="false" to render full-bleed app layouts. */}
-        <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0">
-          {children}
-        </div>
+        <DashboardAiShell>{children}</DashboardAiShell>
       </SidebarInset>
     </SidebarProvider>
   );

@@ -42,9 +42,7 @@ export const organizationsColumns: ColumnDef<DataTableFeatures, Organization>[] 
       return (
         <div className="flex flex-col">
           <span className="font-medium">{row.getValue("name") as string}</span>
-          {row.original.legalName && (
-            <span className="text-xs text-muted-foreground">{row.original.legalName}</span>
-          )}
+          {row.original.legalName && <span className="text-xs text-muted-foreground">{row.original.legalName}</span>}
         </div>
       );
     },
@@ -97,9 +95,7 @@ export const organizationsColumns: ColumnDef<DataTableFeatures, Organization>[] 
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => navigator.clipboard.writeText(org.id)}>
-                Copy ID
-              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigator.clipboard.writeText(org.id)}>Copy ID</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem>Manage Access</DropdownMenuItem>
               <DropdownMenuItem>Edit Details</DropdownMenuItem>
@@ -111,4 +107,3 @@ export const organizationsColumns: ColumnDef<DataTableFeatures, Organization>[] 
     },
   },
 ];
-

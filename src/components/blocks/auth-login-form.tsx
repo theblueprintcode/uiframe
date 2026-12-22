@@ -26,7 +26,6 @@ const formSchema = z.object({
   remember: z.boolean().optional(),
 });
 
-
 export function LoginForm() {
   const router = useRouter();
   const login = useAuthStore((state) => state.login);
@@ -85,8 +84,8 @@ export function LoginForm() {
           render={({ field, fieldState }) => {
             return (
               <div className="flex flex-col gap-3">
-                <Tabs 
-                  value={loginMode} 
+                <Tabs
+                  value={loginMode}
                   onValueChange={(val) => {
                     setLoginMode(val as "account" | "admin");
                     if (val === "admin") {
@@ -94,7 +93,7 @@ export function LoginForm() {
                     } else {
                       field.onChange("");
                     }
-                  }} 
+                  }}
                   className="w-full"
                 >
                   <TabsList className="grid w-full grid-cols-2">
@@ -102,7 +101,7 @@ export function LoginForm() {
                     <TabsTrigger value="admin">Root User</TabsTrigger>
                   </TabsList>
                 </Tabs>
-                
+
                 {loginMode === "account" && (
                   <Field className="gap-1.5" data-invalid={fieldState.invalid}>
                     <FieldLabel htmlFor="login-account-id">Organization ID</FieldLabel>
@@ -145,7 +144,11 @@ export function LoginForm() {
             <Field className="gap-1.5" data-invalid={fieldState.invalid}>
               <div className="flex items-center justify-between">
                 <FieldLabel htmlFor="login-password">Password</FieldLabel>
-                <Link href="/auth/forgot-password" prefetch={false} className="text-sm font-medium text-muted-foreground hover:text-foreground hover:underline transition-colors">
+                <Link
+                  href="/auth/forgot-password"
+                  prefetch={false}
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground hover:underline transition-colors"
+                >
                   Forgot Password?
                 </Link>
               </div>
@@ -204,9 +207,7 @@ export function LoginForm() {
         Login
       </Button>
 
-      {loginMode === "account" && (
-        <SsoButtonGroup accountId={ssoAccountId} />
-      )}
+      {loginMode === "account" && <SsoButtonGroup accountId={ssoAccountId} />}
     </form>
   );
 }

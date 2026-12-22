@@ -1,5 +1,7 @@
 "use client";
 
+import * as React from "react";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -27,6 +29,7 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { checkAiPermission } from "@/lib/ai/permissions";
 import { cn } from "@/lib/utils";
 import type {
   NavBadge,
@@ -35,6 +38,8 @@ import type {
   NavMainLinkItem,
   NavMainParentItem,
 } from "@/navigation/sidebar/sidebar-items";
+import { useAiAssistantStore } from "@/stores/ai-assistant-store";
+import { useAuthStore } from "@/stores/auth-store";
 
 interface NavMainProps {
   readonly items: readonly NavGroup[];
@@ -84,13 +89,23 @@ function hasSubItems(item: NavMainItem): item is NavMainParentItem {
 
 export function NavMain({ items }: NavMainProps) {
   const path = usePathname();
+  const user = useAuthStore((s) => s.user);
 
   const isItemActive = (item: NavMainItem) => {
+    if (item.id === "cortex-ai") {
+      return path.startsWith("/dashboard/ai") && !path.startsWith("/dashboard/ai/knowledge");
+    }
+    if (item.id === "knowledge-base") {
+      return path.startsWith("/dashboard/ai/knowledge");
+    }
+    if (item.id === "settings") {
+      return path.startsWith("/dashboard/settings");
+    }
     if (hasSubItems(item)) {
       return item.subItems.some((sub) => path.startsWith(sub.url));
     }
 
-    return path === item.url;
+    return path === item.url || (item.url !== "/dashboard/default" && path.startsWith(item.url));
   };
 
   const isSubItemActive = (url: string) => {
@@ -100,6 +115,35 @@ export function NavMain({ items }: NavMainProps) {
   const isSubmenuOpen = (item: NavMainParentItem) => {
     return item.subItems.some((sub) => path.startsWith(sub.url));
   };
+
+  // Filter groups and items based on permissions
+  const visibleGroups = React.useMemo(() => {
+    return items
+      .map((group) => {
+        const filteredItems = group.items
+          .map((item) => {
+            if (hasSubItems(item)) {
+              const filteredSubItems = item.subItems.filter((sub) => {
+                if (sub.permission && !checkAiPermission(user, sub.permission)) {
+                  return false;
+                }
+                return true;
+              });
+              if (filteredSubItems.length === 0) return null;
+              return { ...item, subItems: filteredSubItems };
+            }
+            if (item.permission && !checkAiPermission(user, item.permission)) {
+              return null;
+            }
+            return item;
+          })
+          .filter(Boolean) as NavMainItem[];
+
+        if (filteredItems.length === 0) return null;
+        return { ...group, items: filteredItems };
+      })
+      .filter(Boolean) as NavGroup[];
+  }, [items, user]);
 
   return (
     <>
@@ -126,7 +170,7 @@ export function NavMain({ items }: NavMainProps) {
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
-      {items.map((group) => (
+      {visibleGroups.map((group) => (
         <SidebarGroup key={group.id}>
           {group.label && (
             <SidebarGroupLabel className="group-data-[collapsible=icon]:pointer-events-none">
@@ -168,7 +212,7 @@ function NavItem({ item, isItemActive, isSubItemActive, isSubmenuOpen }: NavItem
     <NavCollapsibleItem
       item={item}
       isActive={isItemActive(item)}
-      defaultOpen={isSubmenuOpen(item)}
+      defaultOpen={item.id === "cortex-ai" || isSubmenuOpen(item)}
       isSubItemActive={isSubItemActive}
     />
   );
@@ -225,6 +269,23 @@ function NavDropdownItem({ item, isActive, isSubItemActive }: NavDropdownItemPro
             {item.subItems.map((subItem) => {
               const SubIcon = subItem.icon;
 
+              if (subItem.action === "toggle-ai-assistant") {
+                return (
+                  <DropdownMenuItem
+                    key={subItem.id}
+                    disabled={subItem.disabled}
+                    onClick={() => useAiAssistantStore.getState().toggleOpen()}
+                    className="flex items-center justify-between gap-2 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2">
+                      {SubIcon && <SubIcon />}
+                      <span>{subItem.title}</span>
+                    </div>
+                    <kbd className="rounded bg-muted/60 px-1 font-mono text-[9px] text-muted-foreground">⌘J</kbd>
+                  </DropdownMenuItem>
+                );
+              }
+
               return (
                 <DropdownMenuItem key={subItem.id} asChild disabled={subItem.disabled}>
                   <Link
@@ -267,6 +328,25 @@ function NavCollapsibleItem({ item, isActive, defaultOpen, isSubItemActive }: Na
           <SidebarMenuSub>
             {item.subItems.map((subItem) => {
               const SubIcon = subItem.icon;
+
+              if (subItem.action === "toggle-ai-assistant") {
+                return (
+                  <SidebarMenuSubItem key={subItem.id}>
+                    <SidebarMenuSubButton
+                      asChild={false}
+                      aria-disabled={subItem.disabled}
+                      onClick={() => useAiAssistantStore.getState().toggleOpen()}
+                      className="cursor-pointer"
+                    >
+                      {SubIcon && <SubIcon />}
+                      <span>{subItem.title}</span>
+                      <kbd className="ml-auto rounded bg-muted/60 px-1 font-mono text-[9px] text-muted-foreground">
+                        ⌘J
+                      </kbd>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                );
+              }
 
               return (
                 <SidebarMenuSubItem key={subItem.id}>

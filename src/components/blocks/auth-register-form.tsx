@@ -13,7 +13,10 @@ import { api } from "@/lib/api";
 
 const formSchema = z
   .object({
-    accountId: z.string().min(1, "Organization ID is required").regex(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/, "Organization ID must be lowercase alphanumeric with hyphens"),
+    accountId: z
+      .string()
+      .min(1, "Organization ID is required")
+      .regex(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/, "Organization ID must be lowercase alphanumeric with hyphens"),
     name: z.string().min(1, "Organization Name is required"),
     adminName: z.string().min(1, "Full Name is required"),
     adminEmail: z.email({ message: "Please enter a valid email address." }),
@@ -27,7 +30,7 @@ const formSchema = z
 
 export function RegisterForm() {
   const router = useRouter();
-  
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -49,18 +52,19 @@ export function RegisterForm() {
         adminEmail: data.adminEmail,
         adminPassword: data.adminPassword,
       });
-      
+
       toast.success("Account created successfully!");
       router.push("/auth/login");
     } catch (error: any) {
-      toast.error(error.response?.data?.message || "Failed to create account. Organization ID or Email might be taken.");
+      toast.error(
+        error.response?.data?.message || "Failed to create account. Organization ID or Email might be taken.",
+      );
     }
   }
 
   return (
     <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
       <FieldGroup className="gap-4">
-        
         {/* Organization ID */}
         <Controller
           control={form.control}
@@ -68,12 +72,7 @@ export function RegisterForm() {
           render={({ field, fieldState }) => (
             <Field className="gap-1.5" data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="register-account-id">Organization ID</FieldLabel>
-              <Input
-                {...field}
-                id="register-account-id"
-                placeholder="acme-inc"
-                aria-invalid={fieldState.invalid}
-              />
+              <Input {...field} id="register-account-id" placeholder="acme-inc" aria-invalid={fieldState.invalid} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
@@ -86,12 +85,7 @@ export function RegisterForm() {
           render={({ field, fieldState }) => (
             <Field className="gap-1.5" data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="register-org-name">Organization Name</FieldLabel>
-              <Input
-                {...field}
-                id="register-org-name"
-                placeholder="Acme Inc."
-                aria-invalid={fieldState.invalid}
-              />
+              <Input {...field} id="register-org-name" placeholder="Acme Inc." aria-invalid={fieldState.invalid} />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
@@ -175,7 +169,6 @@ export function RegisterForm() {
             </Field>
           )}
         />
-
       </FieldGroup>
       <Button className="w-full" type="submit">
         Register

@@ -151,12 +151,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 }));
 
-export type PermissionModule =
-  | "users"
-  | "roles"
-  | "accounts"
-  | "settings"
-  | "activity";
+export type PermissionModule = "users" | "roles" | "accounts" | "settings" | "activity";
 
 export type PermissionAction = "view" | "manage" | "delete";
 

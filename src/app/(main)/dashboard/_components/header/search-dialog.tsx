@@ -84,7 +84,7 @@ export function SearchDialog() {
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === "j" && (e.metaKey || e.ctrlKey)) {
+      if (e.key === "j" && (e.metaKey || e.ctrlKey) && !e.shiftKey) {
         e.preventDefault();
         setOpen((prev) => !prev);
       }

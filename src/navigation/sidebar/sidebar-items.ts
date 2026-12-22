@@ -1,31 +1,13 @@
-import {
-  Banknote,
-  Building2,
-  Calendar,
-  ChartBar,
-  CheckSquare,
-  Fingerprint,
-  FolderOpen,
-  Forklift,
-  Gauge,
-  GraduationCap,
-  HeartPulse,
-  Kanban,
-  Layers,
-  LayoutDashboard,
-  ListTodo,
-  Lock,
-  type LucideIcon,
-  Mail,
-  MessageSquare,
-  ReceiptText,
-  Server,
-  Settings,
-  ShoppingBag,
-  SquareArrowUpRight,
-  UserRound,
-  Users,
-} from "lucide-react";
+import * as React from "react";
+
+import { Building2, Layers, LayoutDashboard, Lock, type LucideIcon, Settings, Users } from "lucide-react";
+
+import { Icons } from "@/components/ui/icon";
+import type { AiPermission } from "@/lib/ai/permissions";
+
+const KnowledgeBaseNavIcon = (props: React.ComponentProps<"svg">) => React.createElement(Icons.BookOpen, props);
+
+const CortexNavIcon = (props: React.ComponentProps<"svg">) => React.createElement(Icons.Brain, props);
 
 export type NavBadge = "new" | "soon";
 
@@ -37,6 +19,8 @@ export interface NavSubItem {
   badge?: NavBadge;
   disabled?: boolean;
   newTab?: boolean;
+  permission?: AiPermission;
+  action?: "toggle-ai-assistant";
 }
 
 interface NavItemBase {
@@ -46,6 +30,8 @@ interface NavItemBase {
   badge?: NavBadge;
   disabled?: boolean;
   newTab?: boolean;
+  permission?: AiPermission;
+  action?: "toggle-ai-assistant";
 }
 
 export interface NavMainLinkItem extends NavItemBase {
@@ -110,6 +96,24 @@ export const sidebarItems: NavGroup[] = [
         title: "Settings",
         url: "/dashboard/settings",
         icon: Settings,
+      },
+    ],
+  },
+  {
+    id: 3,
+    label: "Intelligence",
+    items: [
+      {
+        id: "knowledge-base",
+        title: "Knowledge Base",
+        url: "/dashboard/ai/knowledge",
+        icon: KnowledgeBaseNavIcon as unknown as LucideIcon,
+      },
+      {
+        id: "cortex-ai",
+        title: "Cortex AI",
+        url: "/dashboard/ai/overview",
+        icon: CortexNavIcon as unknown as LucideIcon,
       },
     ],
   },

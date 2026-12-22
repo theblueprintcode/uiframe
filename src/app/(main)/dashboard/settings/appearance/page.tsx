@@ -44,24 +44,24 @@ const predefinedPalettes = [
 ];
 
 export default function SettingsAppearancePage() {
-  const { 
-    theme, 
-    setTheme: setStoreTheme, 
-    primaryColor, 
+  const {
+    theme,
+    setTheme: setStoreTheme,
+    primaryColor,
     secondaryColor,
     accentColor,
     setColors,
     setPrimaryColor,
     setSecondaryColor,
-    setAccentColor
+    setAccentColor,
   } = useSettingsStore();
-  
+
   const { setTheme: setNextTheme } = useTheme();
 
   const [localPrimary, setLocalPrimary] = useState(primaryColor);
   const [localSecondary, setLocalSecondary] = useState(secondaryColor || "#1E293B");
   const [localAccent, setLocalAccent] = useState(accentColor || "#38BDF8");
-  
+
   const [isSaved, setIsSaved] = useState(false);
 
   const handleThemeChange = (newTheme: "light" | "dark" | "system") => {
@@ -69,7 +69,7 @@ export default function SettingsAppearancePage() {
     setNextTheme(newTheme);
   };
 
-  const handleSelectPalette = (palette: typeof predefinedPalettes[0]) => {
+  const handleSelectPalette = (palette: (typeof predefinedPalettes)[0]) => {
     setLocalPrimary(palette.primary);
     setLocalSecondary(palette.secondary);
     setLocalAccent(palette.accent);
@@ -79,7 +79,7 @@ export default function SettingsAppearancePage() {
     setPrimaryColor(localPrimary);
     setSecondaryColor(localSecondary);
     setAccentColor(localAccent);
-    
+
     // Dynamically inject into CSS root if you are tracking them this way
     document.documentElement.style.setProperty("--primary", localPrimary);
     document.documentElement.style.setProperty("--secondary", localSecondary);
@@ -103,21 +103,21 @@ export default function SettingsAppearancePage() {
         <div className="space-y-4">
           <Label className="text-base font-medium">Theme Preference</Label>
           <div className="flex gap-4">
-            <Button 
+            <Button
               variant={theme === "light" ? "default" : "outline"}
               onClick={() => handleThemeChange("light")}
               className="w-32"
             >
               Light
             </Button>
-            <Button 
+            <Button
               variant={theme === "dark" ? "default" : "outline"}
               onClick={() => handleThemeChange("dark")}
               className="w-32"
             >
               Dark
             </Button>
-            <Button 
+            <Button
               variant={theme === "system" ? "default" : "outline"}
               onClick={() => handleThemeChange("system")}
               className="w-32"
@@ -126,7 +126,7 @@ export default function SettingsAppearancePage() {
             </Button>
           </div>
         </div>
-        
+
         <Separator />
 
         <div className="space-y-6">
@@ -139,18 +139,18 @@ export default function SettingsAppearancePage() {
               Select a professionally designed color palette to instantly theme your dashboard.
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {predefinedPalettes.map((palette) => {
               const isSelected = palette.primary === localPrimary && palette.secondary === localSecondary;
-              
+
               return (
-                <div 
+                <div
                   key={palette.name}
                   onClick={() => handleSelectPalette(palette)}
                   className={cn(
                     "relative overflow-hidden rounded-xl border-2 cursor-pointer transition-all hover:border-primary/50 bg-background",
-                    isSelected ? "border-primary shadow-sm" : "border-border"
+                    isSelected ? "border-primary shadow-sm" : "border-border",
                   )}
                 >
                   <div className="flex h-16 w-full">
@@ -173,44 +173,42 @@ export default function SettingsAppearancePage() {
         <div className="space-y-6">
           <div className="space-y-1">
             <Label className="text-base font-medium">Custom Brand Colors</Label>
-            <p className="text-sm text-muted-foreground">
-              Fine-tune individual color shades for maximum control.
-            </p>
+            <p className="text-sm text-muted-foreground">Fine-tune individual color shades for maximum control.</p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-2">
               <Label className="text-sm text-muted-foreground">Primary Color</Label>
               <div className="flex flex-col gap-2">
-                <Input 
-                  type="color" 
-                  value={localPrimary} 
-                  onChange={(e) => setLocalPrimary(e.target.value)} 
+                <Input
+                  type="color"
+                  value={localPrimary}
+                  onChange={(e) => setLocalPrimary(e.target.value)}
                   className="w-full h-12 p-1 cursor-pointer rounded-lg"
                 />
-                <Input 
-                  type="text" 
-                  value={localPrimary} 
-                  onChange={(e) => setLocalPrimary(e.target.value)} 
+                <Input
+                  type="text"
+                  value={localPrimary}
+                  onChange={(e) => setLocalPrimary(e.target.value)}
                   className="uppercase font-mono text-sm"
                   placeholder="#0041BA"
                 />
               </div>
             </div>
-            
+
             <div className="space-y-2">
               <Label className="text-sm text-muted-foreground">Secondary Color</Label>
               <div className="flex flex-col gap-2">
-                <Input 
-                  type="color" 
-                  value={localSecondary} 
-                  onChange={(e) => setLocalSecondary(e.target.value)} 
+                <Input
+                  type="color"
+                  value={localSecondary}
+                  onChange={(e) => setLocalSecondary(e.target.value)}
                   className="w-full h-12 p-1 cursor-pointer rounded-lg"
                 />
-                <Input 
-                  type="text" 
-                  value={localSecondary} 
-                  onChange={(e) => setLocalSecondary(e.target.value)} 
+                <Input
+                  type="text"
+                  value={localSecondary}
+                  onChange={(e) => setLocalSecondary(e.target.value)}
                   className="uppercase font-mono text-sm"
                 />
               </div>
@@ -219,16 +217,16 @@ export default function SettingsAppearancePage() {
             <div className="space-y-2">
               <Label className="text-sm text-muted-foreground">Accent Color</Label>
               <div className="flex flex-col gap-2">
-                <Input 
-                  type="color" 
-                  value={localAccent} 
-                  onChange={(e) => setLocalAccent(e.target.value)} 
+                <Input
+                  type="color"
+                  value={localAccent}
+                  onChange={(e) => setLocalAccent(e.target.value)}
                   className="w-full h-12 p-1 cursor-pointer rounded-lg"
                 />
-                <Input 
-                  type="text" 
-                  value={localAccent} 
-                  onChange={(e) => setLocalAccent(e.target.value)} 
+                <Input
+                  type="text"
+                  value={localAccent}
+                  onChange={(e) => setLocalAccent(e.target.value)}
                   className="uppercase font-mono text-sm"
                 />
               </div>

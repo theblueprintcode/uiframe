@@ -10,9 +10,7 @@ export default function DashboardDefaultPage() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold tracking-tight">Dashboard</h1>
-        <p className="text-muted-foreground">
-          Welcome back. Here's an overview of your platform.
-        </p>
+        <p className="text-muted-foreground">Welcome back. Here's an overview of your platform.</p>
       </div>
 
       <MetricCards />

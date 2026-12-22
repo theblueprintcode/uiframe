@@ -5,11 +5,23 @@ import { OrganizationsTable } from "@/components/blocks/organizations-table";
 import { Organization } from "@/components/blocks/organizations-columns";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAiPageContext } from "@/lib/ai/context";
 import { api } from "@/lib/api";
 
 export default function OrganizationsPage() {
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [loading, setLoading] = useState(true);
+
+  useAiPageContext(
+    loading
+      ? null
+      : {
+          page: "organizations",
+          title: "Organizations",
+          filters: { totalAccounts: organizations.length },
+          selection: organizations.slice(0, 1).map((o) => ({ id: String(o.id), label: o.name })),
+        },
+  );
 
   useEffect(() => {
     const fetchOrganizations = async () => {
@@ -22,7 +34,7 @@ export default function OrganizationsPage() {
         setLoading(false);
       }
     };
-    
+
     fetchOrganizations();
   }, []);
 
@@ -31,9 +43,7 @@ export default function OrganizationsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Organizations</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Manage your tenants, their settings, and access status.
-          </p>
+          <p className="text-sm text-muted-foreground mt-1">Manage your tenants, their settings, and access status.</p>
         </div>
         <Button>
           <Plus className="w-4 h-4 mr-2" />

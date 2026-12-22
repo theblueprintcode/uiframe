@@ -97,8 +97,9 @@ function AvatarCell({ lastActive, name }: { lastActive: number; name: string }) 
   );
 }
 
-function WorkspaceCell({ workspaces }: { workspaces: string[] }) {
-  const [firstWorkspace, ...remainingWorkspaces] = workspaces;
+function WorkspaceCell({ workspaces }: { workspaces?: string[] }) {
+  const list = Array.isArray(workspaces) ? workspaces : [];
+  const [firstWorkspace, ...remainingWorkspaces] = list;
   const remainingCount = remainingWorkspaces.length;
 
   return (
@@ -198,9 +199,16 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
   },
   {
     id: "joinedDate",
-    accessorFn: (row) => parse(row.joinedDate, "dd MMM yyyy, h:mm a", new Date()).getTime(),
+    accessorFn: (row) => {
+      if (!row.joinedDate) return 0;
+      try {
+        return parse(row.joinedDate, "dd MMM yyyy, h:mm a", new Date()).getTime();
+      } catch {
+        return 0;
+      }
+    },
     header: "Joined date",
-    cell: ({ row }) => <div className="text-foreground text-sm">{row.original.joinedDate}</div>,
+    cell: ({ row }) => <div className="text-foreground text-sm">{row.original.joinedDate || "—"}</div>,
   },
   {
     id: "actions",

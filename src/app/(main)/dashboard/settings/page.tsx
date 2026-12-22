@@ -40,20 +40,14 @@ export default function SettingsGeneralPage() {
     <div className="space-y-6">
       <div>
         <h3 className="text-lg font-medium">General Settings</h3>
-        <p className="text-sm text-muted-foreground">
-          Configure the core identity of your application.
-        </p>
+        <p className="text-sm text-muted-foreground">Configure the core identity of your application.</p>
       </div>
       <Separator />
 
       <div className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="appName">App Name</Label>
-          <Input 
-            id="appName" 
-            value={localAppName} 
-            onChange={(e) => setLocalAppName(e.target.value)} 
-          />
+          <Input id="appName" value={localAppName} onChange={(e) => setLocalAppName(e.target.value)} />
           <p className="text-xs text-muted-foreground">
             This is the name that will be displayed in the sidebar and auth screens.
           </p>
@@ -61,11 +55,11 @@ export default function SettingsGeneralPage() {
 
         <div className="space-y-2">
           <Label htmlFor="supportEmail">Support Email</Label>
-          <Input 
-            id="supportEmail" 
+          <Input
+            id="supportEmail"
             type="email"
-            value={localSupportEmail} 
-            onChange={(e) => setLocalSupportEmail(e.target.value)} 
+            value={localSupportEmail}
+            onChange={(e) => setLocalSupportEmail(e.target.value)}
           />
         </div>
 
@@ -81,14 +75,9 @@ export default function SettingsGeneralPage() {
                 No Logo
               </div>
             )}
-            
+
             <div className="flex flex-col gap-2">
-              <Input 
-                type="file" 
-                accept="image/*"
-                onChange={handleLogoUpload}
-                className="max-w-[250px]"
-              />
+              <Input type="file" accept="image/*" onChange={handleLogoUpload} className="max-w-[250px]" />
               {appLogo && (
                 <Button variant="destructive" size="sm" onClick={removeLogo} className="w-fit">
                   Remove Logo
@@ -102,9 +91,7 @@ export default function SettingsGeneralPage() {
         </div>
 
         <div className="pt-6">
-          <Button onClick={handleSave}>
-            {isSaved ? "Saved!" : "Save Changes"}
-          </Button>
+          <Button onClick={handleSave}>{isSaved ? "Saved!" : "Save Changes"}</Button>
         </div>
       </div>
     </div>

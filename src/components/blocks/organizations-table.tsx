@@ -1,12 +1,7 @@
 "use client";
 import * as React from "react";
 
-import {
-  type ColumnFiltersState,
-  type PaginationState,
-  type SortingState,
-  useTable,
-} from "@tanstack/react-table";
+import { type ColumnFiltersState, type PaginationState, type SortingState, useTable } from "@tanstack/react-table";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";

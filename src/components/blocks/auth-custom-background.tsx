@@ -28,10 +28,10 @@ export function CustomBackground() {
   return (
     <div className="relative order-2 hidden h-full rounded-3xl lg:flex items-center justify-center overflow-hidden bg-slate-900">
       {customImages.map((img, index) => (
-        <img 
+        <img
           key={index}
-          src={img} 
-          alt={`Custom Background ${index + 1}`} 
+          src={img}
+          alt={`Custom Background ${index + 1}`}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
             index === currentIndex ? "opacity-100" : "opacity-0"
           }`}
